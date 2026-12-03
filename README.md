@@ -1,3 +1,5 @@
+> **Version 1.0.0:** [Verified source ZIP, Windows package and NuGet](releases/v1.0.0/README.md). Author/Maintainer: [Pouria Jamali](https://github.com/pouriajamali). The current 1.0.0 source is supplied in the source ZIP; repository source files below retain the earlier preview history.
+
 # Quote Integrity Kit
 
 Inspect an offline option quote snapshot and explain why each row is accepted

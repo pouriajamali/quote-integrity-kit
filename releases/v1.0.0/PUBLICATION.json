@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "author": "Pouria Jamali",
+  "maintainer": "https://github.com/pouriajamali",
+  "license": "MIT",
+  "sourceCommit": "afcce31826d782f15226654f16e2a464bc5f699a",
+  "sourceTree": "ca3dd4a62fc4d4bc76602a5b479300029403e478",
+  "sourceInventoryFiles": 82,
+  "publicRepository": "pouriajamali/quote-integrity-kit",
+  "buildEnvironment": {
+    "SDK": "10.0.303",
+    "actualRuntime": ".NET10.0.15",
+    "Python": "3.13.1",
+    "profile": "Windows x64 bounded synthetic option quality"
+  },
+  "CI": "NOT_RUN",
+  "validation": "Independent manager reproduction: locked source build, full numeric/CLI/adapter/CMP suite, shipped runtime and isolated NuGet consumer passed.",
+  "artifacts": [
+    {
+      "file": "quote-integrity-1.0.0-source.zip",
+      "bytes": 191420,
+      "sha256": "8851ab6c44dcd8c0dcf4fa34e38035f4edb7d7b2aed8b98f9722e145ee8c0408"
+    },
+    {
+      "file": "quote-integrity-1.0.0-win-x64.zip",
+      "bytes": 266342,
+      "sha256": "f3c9863710665e7832c0654cc6566fd6c36bdccbfb084751fe691a3e1606ca0f"
+    },
+    {
+      "file": "PouriaJamali.QuoteIntegrity.1.0.0.nupkg",
+      "bytes": 36343,
+      "sha256": "a7c308b3e98feb47987f75fa14035b12650b51cd2485387918a317ff3bddb761"
+    }
+  ],
+  "scope": "Current product source/runtime/NuGet only. No private references or Git history bundle.",
+  "signing": "Author/copyright attribution; no cryptographic-signature claim.",
+  "publicationMode": "Exactly three approved artifacts; current1.0.0 source is in the source ZIP. Existing repository source files are preserved."
+}
