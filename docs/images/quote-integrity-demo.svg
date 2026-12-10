@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<!-- Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT -->
+<title id="title">Quote Integrity Kit: one snapshot, explicit decisions</title>
+<desc id="desc">Existing synthetic 1.0.0 demo: q1 bid 5.10 ask 5.11 is accepted; q2 bid 5.12 ask 5.11 is quarantined for CROSSED; q3 is quarantined for STALE. Dataset REJECT with one accepted and two quarantined. Reports bind the input SHA256.</desc>
+<rect width="1000" height="560" rx="20" fill="#101d2e"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f5f8fc">
+<text x="40" y="52" font-size="30" font-weight="700">One snapshot. Explicit decisions.</text>
+<text x="40" y="86" font-size="22" fill="#b9cbe0">Quote Integrity Kit · existing synthetic demo · v1.0.0</text>
+<rect x="40" y="116" width="920" height="58" rx="10" fill="#203650"/>
+<text x="62" y="153" font-size="23">Option snapshot</text><text x="294" y="153" font-size="23" fill="#85d8f4">→</text>
+<text x="342" y="153" font-size="23">Profile + exact units + time checks</text>
+<rect x="40" y="194" width="920" height="60" rx="10" fill="#173d3b"/>
+<text x="62" y="232" font-size="23">q1   5.10 / 5.11</text><text x="340" y="232" font-size="23" font-weight="700" fill="#8ce3c2">ACCEPT</text><text x="570" y="232" font-size="23">Midpoint 5.105</text>
+<rect x="40" y="266" width="920" height="60" rx="10" fill="#44302a"/>
+<text x="62" y="304" font-size="23">q2   5.12 / 5.11</text><text x="340" y="304" font-size="23" font-weight="700" fill="#ffd08d">QUARANTINE</text><text x="570" y="304" font-size="23">CROSSED · bid &gt; ask</text>
+<rect x="40" y="338" width="920" height="60" rx="10" fill="#44302a"/>
+<text x="62" y="376" font-size="23">q3   time check</text><text x="340" y="376" font-size="23" font-weight="700" fill="#ffd08d">QUARANTINE</text><text x="570" y="376" font-size="23">STALE</text>
+<text x="40" y="440" font-size="25" font-weight="700">Dataset: REJECT</text><text x="306" y="440" font-size="23" fill="#b9cbe0">1 accepted / 2 quarantined</text>
+<text x="40" y="481" font-size="22" fill="#85d8f4">JSON + HTML → row reasons + input SHA256</text>
+<text x="40" y="528" font-size="21" fill="#b9cbe0">Fictional observations · midpoint ≠ executable quote · Pouria Jamali</text>
+</g></svg>

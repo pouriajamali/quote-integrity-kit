@@ -2,6 +2,34 @@
 
 Author/Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
 
+**Know which quotes can enter your analysis — and why.**
+
+An option quote can parse correctly and still have crossed prices, stale timing,
+or incompatible units. Quote Integrity Kit checks an offline snapshot against an
+explicit profile, preserves exact scaled arithmetic, and records row decisions
+and dataset gates in traceable JSON and readable HTML.
+
+**[Run the shipped demo](#try-the-shipped-windows-demo)** ·
+**[Get version 1.0.0](releases/v1.0.0/README.md)** ·
+[Checksums](releases/v1.0.0/SHA256SUMS.txt) · [MIT license](LICENSE)
+
+![Synthetic Quote Integrity Kit demo: q1 is accepted, q2 is quarantined for crossed prices, and q3 for staleness. The dataset is rejected; JSON and HTML retain the decisions and input SHA256.](docs/images/quote-integrity-demo.svg)
+
+*Diagram of the existing 1.0.0 synthetic demo, not a live feed or trading signal.
+Row acceptance and dataset admission are separate decisions.*
+
+| What you inspect | What the kit makes explicit |
+| --- | --- |
+| Quote conventions | Currency, scale, multiplier, instrument identity and profile version. |
+| Numeric and time integrity | Bid/ask ordering, exact midpoint, missing versus zero, freshness, cutoff and expiry. |
+| Decision evidence | Row reasons, declared coverage/use rights, input SHA256 and JSON/HTML output. |
+
+Scope: a declared synthetic option profile and offline validation. This does not
+authenticate market data, prove legal rights, price an option or guarantee a fill.
+Production deployment, live feeds and outside adoption are not claimed.
+
+## Choose your 1.0.0 download
+
 Choose the existing 1.0.0 download for your task. These are the same immutable
 packages listed in [the release notes](releases/v1.0.0/README.md) and
 [SHA256SUMS](releases/v1.0.0/SHA256SUMS.txt).
@@ -42,6 +70,29 @@ remain separate from verified legal rights.
 For `validate`, exit 0 is `ADMIT_PROFILE`, exit 2 is a completed `HOLD` or
 `REJECT`, and exit 1 is incomplete/usage/I/O failure. The release's source ZIP
 contains the current full-suite guide and accepted CMP-04/05 path.
+
+## Questions, bugs and contributions
+
+Use [GitHub Issues](https://github.com/pouriajamali/quote-integrity-kit/issues)
+for non-sensitive questions or bugs. Include the package version, profile/schema,
+command, expected versus actual result and a minimal original synthetic input.
+For convention proposals, use the existing
+[synthetic profile issue form](https://github.com/pouriajamali/quote-integrity-kit/issues/new?template=profile.yml).
+Read [CONTRIBUTING](CONTRIBUTING.md) before proposing a change. Keep account data,
+vendor datasets and secrets out of issues, pull requests and attachments.
+
+### Security reporting and maintenance scope
+
+As checked on 2026-12-10, this repository has **no verified private security
+reporting channel**: GitHub private vulnerability reporting is disabled and no
+alternative private contact is documented. Do not post vulnerability details or
+secrets in public issues. A private destination needs to be established by the
+maintainer before confidential reports can be accepted; no private endpoint or
+response time is promised here.
+
+The downloads above identify the current packaged 1.0.0 release. The loose source
+below is historical. No security support window, automatic updates or production
+support commitment is claimed.
 
 ## Historical preview source
 
