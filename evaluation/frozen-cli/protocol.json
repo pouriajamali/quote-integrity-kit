@@ -1,0 +1,28 @@
+{
+  "schema": "quote-integrity.triage-protocol/v1",
+  "date": "2026-12-03",
+  "model": "SmolLM2-135M-Instruct Q4_K_M",
+  "modelSha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "engineZipSha256": "e00a9d36b67edec629ed2649e6cf34f3ebcc46aeafc65377e2b85ddb60a8e75d",
+  "runnerSha256": "ff235499f0f6ab669909aea9536d2f1cb698fedd8ec68f76e2173b87cda56918",
+  "datasetSeed": 20261203,
+  "inferenceSeed": 17,
+  "cpuThreads": 2,
+  "contextTokens": 1024,
+  "maxOutputTokens": 32,
+  "temperature": 0,
+  "holdoutCount": 16,
+  "developmentCount": 8,
+  "maxInferenceSeconds": 180,
+  "perRequestSeconds": 25,
+  "transport": "CLI_NO_NETWORK_OR_PERSISTENT_SERVER",
+  "fixedBeforeInference": true,
+  "authority": "NONE; triage text only, no numeric/rights/admission control",
+  "splitScope": "Author-created related synthetic holdout frozen before inference; not independent blind data; development corpus39 not relabelled",
+  "bindings": {
+    "cases.json": "16d9e00ba0e1610eb90ff2b060215198f227a18d43ee36f49a66157748fe8164",
+    "labels.json": "51ea375a605475f9640f026406b36075da9bef9cfea8b6ac9cbd6193e026b3e8",
+    "prompt.txt": "3f0698a8720a84664777650909b00de7f516cfc301df60bdbcd6a597bebea4f5",
+    "output.gbnf": "13db60675416dcf7b333dd6a2da31428bcd3eed3756263767e916f586c4076d0"
+  }
+}

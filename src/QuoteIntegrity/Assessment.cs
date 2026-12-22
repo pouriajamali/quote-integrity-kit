@@ -1,8 +1,10 @@
+// Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 using System.Globalization;
 using System.Numerics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 namespace QuoteIntegrity;
@@ -14,7 +16,14 @@ public sealed class InputException(string code) : Exception(code)
 
 public sealed record QuoteDecision(int Ordinal, string? Id, string Decision, string[] Reasons,
     string? BidUnits, string? AskUnits, string? MarkUnits, string? Midpoint,
-    string? BidContractCents, string? AskContractCents);
+    string? BidContractCents, string? AskContractCents)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Instrument { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? EffectiveMaxAgeSeconds { get; init; }
+}
 
 public sealed record Assessment(string Schema, string Profile, string SourceSchema, string InputSha256,
     string SourceKind, string AsOf, string Decision, string RowQuality, string Coverage,
@@ -25,6 +34,9 @@ public static class Evaluator
 {
     public const string Profile = "synthetic-european-call-v1";
     public const int MaxInputBytes = 1024 * 1024;
+    private const string PrimaryInstrument = "SYNTH-20261130-C-100";
+    private const string AdditionalInstrument = "SYNTH-20261130-C-110";
+    private const string AgeOverridesField = "maxAgeSecondsByInstrument";
     private static readonly DateTimeOffset Expiry = DateTimeOffset.Parse("2026-11-30T16:00:00Z", CultureInfo.InvariantCulture);
     private static readonly Regex IdPattern = new("\\A[A-Za-z0-9][A-Za-z0-9_-]{0,63}\\z", RegexOptions.CultureInvariant);
     private static readonly Regex PricePattern = new("\\A-?[0-9]+(?:\\.[0-9]{1,2})?\\z", RegexOptions.CultureInvariant);
@@ -43,7 +55,7 @@ public static class Evaluator
         {
             var root = doc.RootElement;
             CheckDuplicateProperties(root);
-            ExactObject(root, EnvelopeFields);
+            CheckEnvelope(root);
             var sourceSchema = RequiredString(root, "schema");
             if (sourceSchema is not ("quote-integrity-v1" or "quote-integrity-scaled-v1")) throw new InputException("SCHEMA_UNSUPPORTED");
             var scaled = sourceSchema == "quote-integrity-scaled-v1";
@@ -54,9 +66,8 @@ public static class Evaluator
             if (use is not ("allow" or "deny" or "unknown")) throw new InputException("DATA_USE");
             var asOfText = RequiredString(root, "asOf");
             if (!Time(asOfText, out var asOf)) throw new InputException("ASOF_INVALID");
-            var ageElement = root.GetProperty("maxAgeSeconds");
-            if (ageElement.ValueKind != JsonValueKind.Number || !Regex.IsMatch(ageElement.GetRawText(), "\\A[0-9]+\\z") ||
-                !ageElement.TryGetInt32(out var maxAge) || maxAge is < 0 or > 604800) throw new InputException("AGE_THRESHOLD");
+            var maxAge = ReadAgeLimit(root.GetProperty("maxAgeSeconds"), "AGE_THRESHOLD");
+            var ageOverrides = ReadAgeOverrides(root);
             var expectedArray = root.GetProperty("expectedIds");
             if (expectedArray.ValueKind != JsonValueKind.Array || expectedArray.GetArrayLength() is < 1 or > 1000) throw new InputException("EXPECTED_IDS");
             var expected = new HashSet<string>(StringComparer.Ordinal);
@@ -67,7 +78,7 @@ public static class Evaluator
             }
             var inputRows = root.GetProperty("quotes");
             if (inputRows.ValueKind != JsonValueKind.Array || inputRows.GetArrayLength() is < 1 or > 1000) throw new InputException("ROW_COUNT");
-            var rows = inputRows.EnumerateArray().Select((r, i) => Row(r, i + 1, asOf, maxAge, scaled)).ToArray();
+            var rows = inputRows.EnumerateArray().Select((r, i) => Row(r, i + 1, asOf, maxAge, ageOverrides, scaled)).ToArray();
             var coverageReasons = new SortedSet<string>(StringComparer.Ordinal);
             var allIds = rows.Select(r => r.Id).Where(x => x is not null).ToArray();
             if (allIds.Distinct(StringComparer.Ordinal).Count() != allIds.Length) coverageReasons.Add("DUPLICATE_ID");
@@ -105,7 +116,8 @@ public static class Evaluator
         return value;
     }
 
-    private static QuoteDecision Row(JsonElement row, int ordinal, DateTimeOffset asOf, int maxAge, bool scaled)
+    private static QuoteDecision Row(JsonElement row, int ordinal, DateTimeOffset asOf, int maxAge,
+        Dictionary<string, int>? ageOverrides, bool scaled)
     {
         var reasons = new SortedSet<string>(StringComparer.Ordinal);
         if (row.ValueKind != JsonValueKind.Object) return new(ordinal, null, "QUARANTINE", ["ROW_OBJECT"], null, null, null, null, null, null);
@@ -121,7 +133,11 @@ public static class Evaluator
         }
         var id = Field("id");
         if (id is null || !IdPattern.IsMatch(id)) { reasons.Add("ID_INVALID"); id = null; }
-        if (Field("instrument") != "SYNTH-20261130-C-100") reasons.Add("INSTRUMENT_MISMATCH");
+        var instrument = Field("instrument");
+        var instrumentAllowed = instrument == PrimaryInstrument || (ageOverrides is not null && instrument == AdditionalInstrument);
+        if (!instrumentAllowed) reasons.Add("INSTRUMENT_MISMATCH");
+        if (instrument is not null && ageOverrides is not null && ageOverrides.TryGetValue(instrument, out var instrumentLimit))
+            maxAge = instrumentLimit;
         if (Field("venue") != "FICTIONAL") reasons.Add("VENUE_MISMATCH");
         if (Field("currency") != "USD") reasons.Add("CURRENCY_MISMATCH");
         var eventValid = Time(Field("eventTime"), out var eventTime);
@@ -131,7 +147,7 @@ public static class Evaluator
         if (eventValid && observedValid && eventTime > observed) reasons.Add("EVENT_AFTER_OBSERVATION");
         if (observedValid && observed > asOf) reasons.Add("NOT_OBSERVED_AT_CUTOFF");
         if (eventValid && eventTime > asOf) reasons.Add("FUTURE_EVENT");
-        if (eventValid && (asOf - eventTime).TotalSeconds > maxAge) reasons.Add("STALE");
+        if (eventValid && (asOf - eventTime).Ticks > maxAge * TimeSpan.TicksPerSecond) reasons.Add("STALE");
         long? Price(string name, bool required)
         {
             var value = Field(scaled ? name + "Units" : name);
@@ -156,7 +172,11 @@ public static class Evaluator
         string? S(long? n) => n?.ToString(CultureInfo.InvariantCulture);
         var midpoint = bid.HasValue && ask.HasValue ? (((decimal)bid.Value + ask.Value) / 200m).ToString(CultureInfo.InvariantCulture) : null;
         return new(ordinal, id, reasons.Count == 0 ? "ACCEPT" : "QUARANTINE", reasons.ToArray(), S(bid), S(ask), S(mark), midpoint,
-            bid.HasValue ? S(checked(bid.Value * 100)) : null, ask.HasValue ? S(checked(ask.Value * 100)) : null);
+            bid.HasValue ? S(checked(bid.Value * 100)) : null, ask.HasValue ? S(checked(ask.Value * 100)) : null)
+        {
+            Instrument = ageOverrides is not null && instrumentAllowed ? instrument : null,
+            EffectiveMaxAgeSeconds = ageOverrides is not null ? maxAge : null
+        };
     }
 
     private static bool IsTemporalReason(string reason) => reason is "TIMESTAMP_INVALID" or "EXPIRED" or "EVENT_AFTER_OBSERVATION" or "NOT_OBSERVED_AT_CUTOFF" or "FUTURE_EVENT" or "STALE";
@@ -176,11 +196,33 @@ public static class Evaluator
         return element.GetString()!;
     }
 
-    private static void ExactObject(JsonElement element, string[] fields)
+    private static void CheckEnvelope(JsonElement element)
     {
         if (element.ValueKind != JsonValueKind.Object) throw new InputException("ENVELOPE_OBJECT");
         var names = element.EnumerateObject().Select(x => x.Name).ToHashSet(StringComparer.Ordinal);
-        if (!names.SetEquals(fields)) throw new InputException("ENVELOPE_FIELDS");
+        names.Remove(AgeOverridesField);
+        if (!names.SetEquals(EnvelopeFields)) throw new InputException("ENVELOPE_FIELDS");
+    }
+
+    private static int ReadAgeLimit(JsonElement element, string error)
+    {
+        if (element.ValueKind != JsonValueKind.Number || !Regex.IsMatch(element.GetRawText(), "\\A[0-9]+\\z") ||
+            !element.TryGetInt32(out var limit) || limit is < 0 or > 604800) throw new InputException(error);
+        return limit;
+    }
+
+    private static Dictionary<string, int>? ReadAgeOverrides(JsonElement root)
+    {
+        if (!root.TryGetProperty(AgeOverridesField, out var map)) return null;
+        const string error = "AGE_OVERRIDE";
+        if (map.ValueKind != JsonValueKind.Object) throw new InputException(error);
+        var overrides = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var entry in map.EnumerateObject())
+        {
+            if (entry.Name is not (PrimaryInstrument or AdditionalInstrument)) throw new InputException(error);
+            overrides.Add(entry.Name, ReadAgeLimit(entry.Value, error));
+        }
+        return overrides;
     }
 
     private static void CheckDuplicateProperties(JsonElement element)

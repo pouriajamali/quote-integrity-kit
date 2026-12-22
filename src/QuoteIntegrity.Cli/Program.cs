@@ -1,11 +1,55 @@
+// Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 using System.Net;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 using QuoteIntegrity;
 
-if (args is ["--version"]) { Console.WriteLine("Quote Integrity Kit 0.2.0; profile synthetic-european-call-v1; report-v2"); return 0; }
+if (args is ["--version"]) { Console.WriteLine("Quote Integrity Kit 1.1.0; profile synthetic-european-call-v1; report-v2"); return 0; }
+if (args is ["--environment"])
+{
+    Console.WriteLine(JsonSerializer.Serialize(new { version = "1.1.0", framework = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
+        architecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(),
+        os = System.Runtime.InteropServices.RuntimeInformation.OSDescription }));
+    return 0;
+}
+if (args.FirstOrDefault() == "validate-gated")
+{
+    try
+    {
+        var forwarded = args.Skip(1).ToList();
+        var python = "python";
+        var pythonIndex = forwarded.IndexOf("--python");
+        if (pythonIndex >= 0)
+        {
+            if (pythonIndex + 1 >= forwarded.Count) throw new InputException("PYTHON_ARGUMENT");
+            python = forwarded[pythonIndex + 1];
+            forwarded.RemoveRange(pythonIndex, 2);
+        }
+        // Runtime-selected paths cannot be overridden by a supplied recipe or
+        // CLI argument. The gate then binds them to the evaluation context.
+        if (forwarded.Any(x => x is "--native-executable" or "--native-dll" or "--native-core" or "--option-profile"))
+            throw new InputException("RESERVED_NATIVE_ARGUMENT");
+        var start = new ProcessStartInfo(python) { UseShellExecute = false };
+        start.ArgumentList.Add("-B");
+        start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "integration", "quote_evidence.py"));
+        foreach (var arg in forwarded) start.ArgumentList.Add(arg);
+        foreach (var (key, value) in new[] {
+            ("--native-executable", Environment.ProcessPath!),
+            ("--native-dll", Assembly.GetExecutingAssembly().Location),
+            ("--native-core", typeof(Evaluator).Assembly.Location),
+            ("--option-profile", Path.Combine(AppContext.BaseDirectory, "profiles", "synthetic-european-call-v1.json")) })
+        { start.ArgumentList.Add(key); start.ArgumentList.Add(value); }
+        using var gate = Process.Start(start) ?? throw new InputException("GATE_NOT_STARTED");
+        if (!gate.WaitForExit(120_000))
+        { gate.Kill(entireProcessTree: true); Console.Error.WriteLine("Incomplete: GATE_TIMEOUT"); return 1; }
+        return gate.ExitCode;
+    }
+    catch (Exception e) when (e is InputException or IOException or System.ComponentModel.Win32Exception)
+    { Console.Error.WriteLine("Incomplete: GATE_START_FAILURE"); return 1; }
+}
 try
 {
     byte[] bytes;
@@ -40,14 +84,14 @@ try
     using var profileStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("profile.json")!;
     var snapshot = new
     {
-        schema = "quote-integrity-local-snapshot-v1", runnerVersion = "0.2.0", report.SourceSchema,
+        schema = "quote-integrity-local-snapshot-v1", runnerVersion = "1.1.0", report.SourceSchema,
         report.Profile, report.AsOf, report.InputSha256, report.UseDeclaration,
         reportSha256 = Hash(Encoding.UTF8.GetBytes(json)),
         profileSha256 = Convert.ToHexStringLower(SHA256.HashData(profileStream)),
         coreAssemblySha256 = Hash(File.ReadAllBytes(typeof(Evaluator).Assembly.Location)),
         cliAssemblySha256 = Hash(File.ReadAllBytes(Assembly.GetExecutingAssembly().Location)),
         recipe = "quote-integrity validate <captured-input.json> <new-output-dir>",
-        cmp04 = "NOT_INTEGRATED_OWNER_CONTRACT_PENDING", cmp05 = "NOT_INTEGRATED_OWNER_CONTRACT_PENDING"
+        cmp04 = "NOT_REQUESTED_USE_VALIDATE_GATED", cmp05 = "NOT_REQUESTED_USE_VALIDATE_GATED"
     };
     if (Encoding.UTF8.GetByteCount(json) > 4 * 1024 * 1024 || Encoding.UTF8.GetByteCount(html) > 4 * 1024 * 1024)
         throw new InputException("REPORT_SIZE");
@@ -101,9 +145,14 @@ static string Html(Assessment r)
     s.Append("<h2>Separate dataset checks</h2><dl>");
     foreach (var (label, value) in new[] { ("Row quality", r.RowQuality), ("Declared-set coverage", r.Coverage), ("Freshness at declared asOf", r.Freshness), ("Data-use declaration", r.UseDeclaration) })
         s.Append($"<dt>{label}</dt><dd>{H(value)}</dd>");
-    s.Append($"</dl><p>Coverage reasons: {H(string.Join(", ", r.CoverageReasons))}</p><h2>Row decisions</h2><div class=\"scroll\"><table><thead><tr><th>Ordinal / id</th><th>Decision / reasons</th><th>Bid / ask (cents per unit)</th><th>Mark (cents per unit)</th><th>Arithmetic midpoint (USD per unit)</th><th>Bid / ask contract premium (cents)</th></tr></thead><tbody>");
+    var showAgeLimit = r.Rows.Any(row => row.EffectiveMaxAgeSeconds.HasValue);
+    var ageHeader = showAgeLimit ? "<th>Instrument / effective age limit (s)</th>" : "";
+    s.Append($"</dl><p>Coverage reasons: {H(string.Join(", ", r.CoverageReasons))}</p><h2>Row decisions</h2><div class=\"scroll\"><table><thead><tr><th>Ordinal / id</th>{ageHeader}<th>Decision / reasons</th><th>Bid / ask (cents per unit)</th><th>Mark (cents per unit)</th><th>Arithmetic midpoint (USD per unit)</th><th>Bid / ask contract premium (cents)</th></tr></thead><tbody>");
     foreach (var row in r.Rows)
-        s.Append($"<tr><td>{row.Ordinal} / {H(row.Id)}</td><td>{H(row.Decision)}<br>{H(string.Join(", ", row.Reasons))}</td><td>{H(row.BidUnits)} / {H(row.AskUnits)}</td><td>{H(row.MarkUnits)}</td><td>{H(row.Midpoint)}</td><td>{H(row.BidContractCents)} / {H(row.AskContractCents)}</td></tr>");
+    {
+        var ageCell = showAgeLimit ? $"<td>{H(row.Instrument)} / {H(row.EffectiveMaxAgeSeconds?.ToString(System.Globalization.CultureInfo.InvariantCulture))}</td>" : "";
+        s.Append($"<tr><td>{row.Ordinal} / {H(row.Id)}</td>{ageCell}<td>{H(row.Decision)}<br>{H(string.Join(", ", row.Reasons))}</td><td>{H(row.BidUnits)} / {H(row.AskUnits)}</td><td>{H(row.MarkUnits)}</td><td>{H(row.Midpoint)}</td><td>{H(row.BidContractCents)} / {H(row.AskContractCents)}</td></tr>");
+    }
     s.Append("</tbody></table></div><footer><p>Accepted rows alone satisfy declared coverage; external completeness remains unproven. Row ordinals refer to the captured input bytes bound by SHA256. Outputs may contain user values; share only invented or licensed examples.</p><p>Complete output requires report.json, report.html and no INCOMPLETE marker. Missing/partial reports are not admission.</p></footer></main></html>\n");
     return s.ToString();
 }

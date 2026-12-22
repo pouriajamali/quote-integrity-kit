@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageId>PouriaJamali.QuoteIntegrity</PackageId>
-    <Version>0.2.0-preview.1</Version>
+    <Version>1.1.0</Version>
     <Authors>Pouria Jamali</Authors>
+    <Copyright>Copyright (c) 2026 Pouria Jamali</Copyright>
     <Description>Bounded offline checks for an explicitly fictional European option quote profile. No pricing engine or execution guarantee.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

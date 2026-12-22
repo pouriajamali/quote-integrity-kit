@@ -1,4 +1,6 @@
-# P4: AI triage gate — evaluation deferred
+> Historical pre-run plan. The actual1.0.0 pilot and raw/framed results are now in ../evaluation/README.md.
+
+# P4: AI triage gate â€” evaluation deferred
 
 Numeric validity and admission remain entirely deterministic. The current
 rules already emit exact reason codes. No model has been evaluated, and no AI

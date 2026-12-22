@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 """Finite seeded numerical, row-order, revision/cutoff and resource controls."""
 import copy
 import hashlib

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 using QuoteIntegrity;
 
 if (args.Length != 1) { Console.Error.WriteLine("Usage: consumer <synthetic-snapshot.json>"); return 1; }

@@ -1,0 +1,1 @@
+root ::= ("N" | "C" | "S" | "M" | "P" | "E" | "T" | "R") ":" ("none" | "bidAsk" | "eventTime" | "bid" | "precision" | "expiry" | "observedAt" | "dataUse")

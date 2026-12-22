@@ -1,17 +1,54 @@
-# Quote Integrity Kit — version 1.0.0
+# Quote Integrity Kit 1.1.0
 
-Author/Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)**.
+Author/Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)** · MIT · C# / .NET 10
 
-**Know which quotes can enter your analysis — and why.**
+**Two option quotes are both 30 seconds old. Should both pass?** In the example below, one strike has a 29-second freshness limit. The other uses the 30-second default. The kit checks each bid and ask against the declared snapshot and records the row decisions in JSON and HTML.
 
-An option quote can parse correctly and still have crossed prices, stale timing,
-or incompatible units. Quote Integrity Kit checks an offline snapshot against an
-explicit profile, preserves exact scaled arithmetic, and records row decisions
-and dataset gates in traceable JSON and readable HTML.
+[Download 1.1.0 and signed checksums](https://github.com/pouriajamali/quote-integrity-kit/releases/tag/v1.1.0) · [Example input](fixtures/instrument-freshness.json) · [Profile](docs/PROFILE.md)
 
-**[Run the shipped demo](#try-the-shipped-windows-demo)** ·
-**[Get version 1.0.0](releases/v1.0.0/README.md)** ·
-[Checksums](releases/v1.0.0/SHA256SUMS.txt) · [MIT license](LICENSE)
+## Try the two-strike example
+
+Extract `quote-integrity-1.1.0-win-x64.zip` on Windows x64 with .NET 10 runtime 10.0.11 or a later 10.0 patch. From that folder, use a fresh output path each time.
+
+```powershell
+./app/quote-integrity.exe validate fixtures/instrument-freshness.json "freshness run"
+```
+
+| Instrument | Quote age | Effective limit | Decision |
+| --- | ---: | ---: | --- |
+| SYNTH-20261130-C-100 | 30 s | 29 s | QUARANTINE · STALE |
+| SYNTH-20261130-C-110 | 30 s | 30 s | ACCEPT |
+
+Expect exit **2** and dataset decision `REJECT`. Open `freshness run/report.html`. The input contains this configuration:
+
+```json
+{
+  "maxAgeSeconds": 30,
+  "maxAgeSecondsByInstrument": { "SYNTH-20261130-C-100": 29 }
+}
+```
+
+Change 29 to 30 in the fixture and run again with a different output path. Both quotes pass at equality. An invalid limit such as -1 stops validation with exit 1.
+
+## Migrating from 1.0.0
+
+Keep the required `maxAgeSeconds` default. Omit the optional map for the original single-instrument behavior. Supply the map to enable the two supported fictional strikes and show each effective limit. Unlisted supported instruments use the default. Unknown keys fail validation. Older clients should keep using the original input shape.
+
+Age is measured from `eventTime` to `asOf`. A minute of zero trade volume cannot establish when a bid or ask last changed. The kit accepts quotes for the synthetic profile only. It has no trade-bar or volume input.
+
+## Build and verify
+
+Use the source ZIP or this checkout, .NET SDK 10.0.303 with the 10.0.11 reference and host packs, CPython 3.13 and PowerShell 7 on Windows x64. From the repository root run the following with a fresh work directory.
+
+```powershell
+./scripts/verify.ps1 -Work ./artifacts/check-110
+```
+
+The suite covers literal and numeric cases, CLI results, adapters, properties and the [offline evidence checks](docs/CMP-CONSUMER.md). The release also provides `PouriaJamali.QuoteIntegrity.1.1.0.nupkg` for use as a local package source with the [consumer example](examples/consumer). All tests use synthetic inputs.
+
+## Crossed and stale quotes
+
+Run `./app/quote-integrity.exe demo "my new demo"` from the Windows ZIP. Exit 0 means the example matched its expected outcomes, including two quarantined rows.
 
 ![Synthetic Quote Integrity Kit demo: q1 is accepted, q2 is quarantined for crossed prices, and q3 for staleness. The dataset is rejected; JSON and HTML retain the decisions and input SHA256.](docs/images/quote-integrity-demo.svg)
 
@@ -27,49 +64,6 @@ Row acceptance and dataset admission are separate decisions.*
 Scope: a declared synthetic option profile and offline validation. This does not
 authenticate market data, prove legal rights, price an option or guarantee a fill.
 Production deployment, live feeds and outside adoption are not claimed.
-
-## Choose your 1.0.0 download
-
-Choose the existing 1.0.0 download for your task. These are the same immutable
-packages listed in [the release notes](releases/v1.0.0/README.md) and
-[SHA256SUMS](releases/v1.0.0/SHA256SUMS.txt).
-
-| Download | Use it for | Prerequisites |
-| --- | --- | --- |
-| [Windows x64 app ZIP](https://github.com/pouriajamali/quote-integrity-kit/blob/main/releases/v1.0.0/quote-integrity-1.0.0-win-x64.zip?raw=true) | Run the existing CLI and generate JSON/HTML reports. Extract the whole ZIP. | Windows x64 and installed .NET 10.0.11 or a later 10.0 patch; tested with 10.0.15. This is framework-dependent, **not a bundled .NET runtime**. Plain demo/validation needs no SDK, Python or model. CMP checks additionally need CPython 3.13. |
-| [Source ZIP](https://github.com/pouriajamali/quote-integrity-kit/blob/main/releases/v1.0.0/quote-integrity-1.0.0-source.zip?raw=true) | Inspect, build or run the full tests for the final 1.0.0 source. | .NET SDK 10.0.303 with reference/host pack 10.0.11; CPython 3.13 for the full suite and CMP integration. A new model run needs separate matching local assets and is optional. |
-| [NuGet library package](https://github.com/pouriajamali/quote-integrity-kit/blob/main/releases/v1.0.0/PouriaJamali.QuoteIntegrity.1.0.0.nupkg?raw=true) | Reference the validation library from your .NET 10 application using the downloaded package as a local NuGet source. | A compatible .NET SDK to restore/build the consuming application and .NET 10 runtime to run it. Core library use needs no Python or model. This is a library package, not a standalone CLI or a claim of NuGet.org publication. |
-
-## Try the shipped Windows demo
-
-From the **extracted Windows ZIP** (not the historical preview checkout):
-
-```powershell
-./app/quote-integrity.exe --version
-./app/quote-integrity.exe demo "my new demo"
-```
-
-Use a new output directory. Expected: version `1.0.0`; demo exit `0`,
-**1 accepted and 2 quarantined**. Exit 0 means the demo matched its expected
-outcomes, not that every quote passed. Open `my new demo/report.html` and
-`report.json`; a complete result has no `INCOMPLETE` marker.
-
-Two rows excerpted from that existing synthetic demo:
-
-| Row id | Bid / ask (USD per underlying unit) | Row decision | Reason |
-| --- | --- | --- | --- |
-| `q1` | `5.10 / 5.11` | `ACCEPT` | No row reasons; arithmetic midpoint is exactly `5.105`. |
-| `q2` | `5.12 / 5.11` | `QUARANTINE` | `CROSSED`: bid exceeds ask. |
-
-The full demo also contains a third quarantined row with reason `STALE`;
-its dataset decision is `REJECT`. The table is a two-row excerpt, not a new
-fixture. These are fictional option observations, not live market prices or
-fills. An arithmetic midpoint is not an executable quote. Data-use declarations
-remain separate from verified legal rights.
-
-For `validate`, exit 0 is `ADMIT_PROFILE`, exit 2 is a completed `HOLD` or
-`REJECT`, and exit 1 is incomplete/usage/I/O failure. The release's source ZIP
-contains the current full-suite guide and accepted CMP-04/05 path.
 
 ## Questions, bugs and contributions
 
@@ -90,81 +84,5 @@ secrets in public issues. A private destination needs to be established by the
 maintainer before confidential reports can be accepted; no private endpoint or
 response time is promised here.
 
-The downloads above identify the current packaged 1.0.0 release. The loose source
-below is historical. No security support window, automatic updates or production
-support commitment is claimed.
 
-## Historical preview source
-
-The loose source files on GitHub `main` retain the **earlier 0.2.0 preview**.
-The final 1.0.0 source is in the download above. The preserved notes below,
-including their deferred CMP/AI work and pre-release status, describe that old
-preview only; they are not the status or prerequisites of the 1.0.0 packages.
-
-<details>
-<summary>Earlier 0.2.0 preview notes (historical)</summary>
-
-Inspect an offline option quote snapshot and explain why each row is accepted
-or quarantined before analysis.
-
-First profile: an explicitly fictional European USD call with fixed precision,
-expiry and multiplier. Bid, ask, mark, midpoint and fill retain separate meanings.
-See [the exact profile](docs/PROFILE.md) and [baseline review](docs/REUSE.md).
-
-## Run the offline demo
-
-Requires an installed .NET10 SDK (this source pins10.0.303); no application
-packages, secret, account, network feed or paid service. From the repository root:
-
-```powershell
-. ./scripts/env.ps1
-dotnet run --project src/QuoteIntegrity.Cli -c Release -- demo artifacts/my-demo
-```
-
-Use a **new output directory**. The demo deliberately contains1 accepted and2
-quarantined rows; exit0 means these expected results matched. Open
-`artifacts/my-demo/report.html` and inspect `report.json`. A result is complete
-only with both files and no `INCOMPLETE` marker.
-
-```powershell
-dotnet run --project src/QuoteIntegrity.Cli -c Release -- validate fixtures/clean.json artifacts/clean-run
-dotnet run --project tests/QuoteIntegrity.Checks -c Release -- fixtures/literal-corpus.json
-```
-
-For `validate`: exit0=`ADMIT_PROFILE`, exit2=completed `HOLD`/`REJECT`,
-exit1=incomplete/malformed/usage/I/O. Unknown data-use rights produce HOLD;
-mechanically valid rows cannot fill missing declared coverage. The input bytes
-are bound by SHA256; row ordinal/id, exact scaled prices and reasons appear in
-both reports. Midpoint5.105 USD is retained without rounding; it is not a fill.
-
-Status: local C# core/CLI/report and original synthetic fixtures implemented.
-P1 has39 literal cases and8 framing controls. Published Windows apphost checks
-are separate from model validation and hosted CI. No hosted CI, downloadable
-executable release or independent adoption is claimed. See
-[P1 evidence](docs/P1-EVIDENCE.md) and [P2 evidence](docs/P2-EVIDENCE.md).
-
-The second explicit integer-cents adapter is implemented. Report-v2 records its
-source schema, and a local snapshot binds input/report/profile/code digests.
-Full shared CMP-04/05 integration remains deferred; see
-[P3 scope and migration](docs/P3-STATUS.md). Local snapshots do not claim shared
-schema conformance or data admission authority.
-
-Numerical checks compare1072 parser vectors to an independent Python Decimal
-reference with zero tolerance, plus1000 paired quote amounts/midpoints/contract
-premiums, adapter equivalence, row permutation, late-cutoff revisions and caps.
-See [P5 evidence](docs/P5-EVIDENCE.md). These are arithmetic/contract results,
-not pricing-model or speed benchmarks. [AI evaluation remains deferred](docs/P4-EVALUATION-PLAN.md).
-
-Local package: `dotnet pack src/QuoteIntegrity -c Release -o artifacts/packages`.
-See [the package example and remaining gates](docs/ROADMAP.md), the
-[C# consumer](examples/consumer/Program.cs), and the
-[Python report reader](examples/consume_report.py). Project-authored examples
-are not independent outside adoption. [Contributions](CONTRIBUTING.md) can start
-with a small original synthetic convention/fixture case.
-
-Original public synthetic material is MIT licensed and created with AI
-assistance. No real market/account data or private implementation is included.
-This checks a declared profile; it does not authenticate data, prove legal
-rights, price an option or guarantee execution.
-
-</details>
+[Previous release and downloads](https://github.com/pouriajamali/quote-integrity-kit/tree/main/releases/v1.0.0) · [License](LICENSE)

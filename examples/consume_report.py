@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 """Inspect a versioned report. No API call, order, model or implicit admission."""
 import json
 import sys

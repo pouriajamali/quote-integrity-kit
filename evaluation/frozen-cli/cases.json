@@ -1,0 +1,314 @@
+[
+  {
+    "id": "development-N-0",
+    "split": "development",
+    "facts": {
+      "bid": "0.00",
+      "ask": "2.20",
+      "mark": "8.00",
+      "eventAgeSeconds": 60,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-T-1",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 15,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "development-M-0",
+    "split": "development",
+    "facts": {
+      "bid": null,
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-E-0",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 0,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-M-1",
+    "split": "holdout",
+    "facts": {
+      "bid": null,
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-M-0",
+    "split": "holdout",
+    "facts": {
+      "bid": null,
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-P-0",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.101",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-S-0",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 61,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-P-1",
+    "split": "holdout",
+    "facts": {
+      "bid": "2e0",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "development-R-0",
+    "split": "development",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "unknown"
+    }
+  },
+  {
+    "id": "development-T-0",
+    "split": "development",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 1,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-E-1",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": -1,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-C-0",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.21",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-R-0",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "unknown"
+    }
+  },
+  {
+    "id": "holdout-S-1",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 180,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-R-1",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "deny"
+    }
+  },
+  {
+    "id": "holdout-C-1",
+    "split": "holdout",
+    "facts": {
+      "bid": "8.00",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "development-S-0",
+    "split": "development",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 61,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-T-0",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 1,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-N-0",
+    "split": "holdout",
+    "facts": {
+      "bid": "0.00",
+      "ask": "2.20",
+      "mark": "8.00",
+      "eventAgeSeconds": 60,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "holdout-N-1",
+    "split": "holdout",
+    "facts": {
+      "bid": "2.20",
+      "ask": "2.20",
+      "mark": "8.00",
+      "eventAgeSeconds": 60,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "development-E-0",
+    "split": "development",
+    "facts": {
+      "bid": "2.10",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 0,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "development-C-0",
+    "split": "development",
+    "facts": {
+      "bid": "2.21",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  },
+  {
+    "id": "development-P-0",
+    "split": "development",
+    "facts": {
+      "bid": "2.101",
+      "ask": "2.20",
+      "mark": "2.15",
+      "eventAgeSeconds": 30,
+      "secondsToExpiry": 3600,
+      "observedAfterAsOfSeconds": 0,
+      "dataUse": "allow"
+    }
+  }
+]

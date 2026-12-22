@@ -1,5 +1,12 @@
 # P3: local adapter delivered, shared integration deferred
 
+Historical checkpoint below: 2026-11-23. The local consumer acceptance update
+on2026-11-26 now supplies a gated path for pinned TimeLeak1.1.0 CMP-04/05
+evidence. [Current consumer contract](CMP-CONSUMER.md) states the exact scope:
+auxiliary closed-recipe reproduction and a separate byte-bound dataset gate,
+connected to G5's own native quote context/report/snapshot. It does not map
+synthetic chain/OHLC into option quotes or complete AI/adoption/release gates.
+
 The second adapter is `quote-integrity-scaled-v1`. It accepts cents as integer
 strings explicitly labelled bidUnits/askUnits/markUnits. It preserves the same
 fictional contract, multiplier, timestamps, unknown values and refusal rules as

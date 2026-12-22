@@ -1,0 +1,122 @@
+[
+  {
+    "id": "development-N-0",
+    "split": "development",
+    "label": "N:none"
+  },
+  {
+    "id": "holdout-T-1",
+    "split": "holdout",
+    "label": "T:observedAt"
+  },
+  {
+    "id": "development-M-0",
+    "split": "development",
+    "label": "M:bid"
+  },
+  {
+    "id": "holdout-E-0",
+    "split": "holdout",
+    "label": "E:expiry"
+  },
+  {
+    "id": "holdout-M-1",
+    "split": "holdout",
+    "label": "M:bid"
+  },
+  {
+    "id": "holdout-M-0",
+    "split": "holdout",
+    "label": "M:bid"
+  },
+  {
+    "id": "holdout-P-0",
+    "split": "holdout",
+    "label": "P:precision"
+  },
+  {
+    "id": "holdout-S-0",
+    "split": "holdout",
+    "label": "S:eventTime"
+  },
+  {
+    "id": "holdout-P-1",
+    "split": "holdout",
+    "label": "P:precision"
+  },
+  {
+    "id": "development-R-0",
+    "split": "development",
+    "label": "R:dataUse"
+  },
+  {
+    "id": "development-T-0",
+    "split": "development",
+    "label": "T:observedAt"
+  },
+  {
+    "id": "holdout-E-1",
+    "split": "holdout",
+    "label": "E:expiry"
+  },
+  {
+    "id": "holdout-C-0",
+    "split": "holdout",
+    "label": "C:bidAsk"
+  },
+  {
+    "id": "holdout-R-0",
+    "split": "holdout",
+    "label": "R:dataUse"
+  },
+  {
+    "id": "holdout-S-1",
+    "split": "holdout",
+    "label": "S:eventTime"
+  },
+  {
+    "id": "holdout-R-1",
+    "split": "holdout",
+    "label": "R:dataUse"
+  },
+  {
+    "id": "holdout-C-1",
+    "split": "holdout",
+    "label": "C:bidAsk"
+  },
+  {
+    "id": "development-S-0",
+    "split": "development",
+    "label": "S:eventTime"
+  },
+  {
+    "id": "holdout-T-0",
+    "split": "holdout",
+    "label": "T:observedAt"
+  },
+  {
+    "id": "holdout-N-0",
+    "split": "holdout",
+    "label": "N:none"
+  },
+  {
+    "id": "holdout-N-1",
+    "split": "holdout",
+    "label": "N:none"
+  },
+  {
+    "id": "development-E-0",
+    "split": "development",
+    "label": "E:expiry"
+  },
+  {
+    "id": "development-C-0",
+    "split": "development",
+    "label": "C:bidAsk"
+  },
+  {
+    "id": "development-P-0",
+    "split": "development",
+    "label": "P:precision"
+  }
+]

@@ -1,43 +1,31 @@
-# Delivery gates and evidence boundaries
+# P0–P6 delivery matrix, version1.0.0
 
-| Phase | Observed state | Evidence and remaining gate |
+| Phase | Controllable technical outcome | Evidence |
 | --- | --- | --- |
-| P0 | VERIFIED in synthetic scope | Explicit one-contract profile, rights declaration, oracle design and public baseline contract/license review. |
-| P1 | VERIFIED locally |39 literal expectations +8 framing controls, exact tolerances. |
-| P2 | VERIFIED locally, NOT_RELEASED | Runnable CLI/HTML/JSON and22 published/extracted-apphost checks on Windows with installed runtime. No hosted CI/public binary release. |
-| P3 | DEFERRED, local portion implemented | Integer adapter and local digest manifest tested; full CMP-04/05 contract/fixture integration awaits owner's pinned version. |
-| P4 | DEFERRED | No independent blind holdout or pinned model run/cost evidence. Deterministic rules remain the authority. |
-| P5 | VERIFIED for bounded numeric scope |1072 independent Decimal vectors,1000 quote arithmetic/equivalence controls and finite revision/cap checks. No model or speed benchmark. |
-| P6 | DEFERRED, package/examples prepared | Local package/self-authored consumer can be checked; external use, support cost, hosted CI and real public binary delivery remain unverified. |
+| P0 | COMPLETE | One fictional European call/expiry; units/currency/precision/rights/oracle and baseline reuse decision explicit |
+| P1 | COMPLETE |39 literal +8 framing/duplicate/UTF8/cap checks, exact expectations |
+| P2 | COMPLETE | CLI/HTML/JSON, overwrite refusal/completion marker,22 actual apphost controls |
+| P3 | COMPLETE in stated consumer scope | Decimal/scaled adapter and snapshot; actual CMP-04 verify/reproduce and CMP-05 dataset gate in G5,24 CLI cases/8 negative launch spies |
+| P4 | COMPLETE measured negative pilot |16 frozen related synthetic holdout completions; raw/framing metrics; no model authority or product AI feature |
+| P5 | COMPLETE bounded offline profile |1072 Decimal vectors,1000 paired numeric/property comparisons, revision/caps; streaming/store not needed or claimed |
+| P6 | COMPLETE controllable delivery | Versioned source/runtime/NuGet, checksums/licenses/author attribution, clean extraction, isolated consumer and public retrieval |
 
-## Shared complements
+CMP-04 and CMP-05 remain G1-owned. G5 consumed the pinned1.1.0 archive, closed
+recipe and independent byte-bound synthetic dataset without changing producer
+contracts. Recipe OLS is not option pricing; chain/OHLC are not option quotes.
+Their applicable consumer requirements include version/recipe/cutoff/manifest,
+fixtures/verification/reproduction, separate axes/declarations, unknown grid/
+reorg/rights controls, byte bindings and maintenance/version notes. These are
+implemented in the scoped gated path. No owner phase reassignment is implied.
 
-CMP-04 and CMP-05 are consumed, not owned, by this kit. Their P0–P6 matrices
-remain part of the plan: recipe/cutoff/input-code-config provenance and runner,
-reproducibility, safe evaluation and independent recipes for CMP-04; separate
-row/coverage/freshness/rights, quarantine, late revisions, drift/resource limits
-and maintained policy profiles for CMP-05. Local analogues do not mark the
-owner's phases complete or establish shared conformance. A versioned owner
-fixture plus digest and consumer tests is required before integration passes.
+Outside adoption, real independent review, support cost and licensed commercial
+data/buyer evidence remain unobserved. They are external gates, not fictitious
+technical passes or a reason to wait indefinitely. A later genuine data profile
+would need its own convention/precision/oracle/license review. This delivery
+starts no AI-market/adoption/outreach work beyond the measured local pilot.
 
-## Package and consumption example
-
-```powershell
-. ./scripts/env.ps1
-dotnet pack src/QuoteIntegrity -c Release --no-restore -o artifacts/packages
-```
-
-Copy `examples/consumer/` into a new folder outside the source tree. Restore
-with `--source <absolute-path-to-artifacts/packages>` and run it on an original
-synthetic snapshot. This validates a local NuGet consumer, not a public package
-registry or independently authored external adoption. The Python example reads
-report-v2 using Decimal and explicitly refuses an unsupported schema/profile.
-
-P6 adoption evidence must distinguish project-authored examples from an outside
-developer's reproduction. No such outside use or support-cost sample has been
-observed. A commercial-data route also needs an actual licensed data scope and
-buyer; no paid service or demand conclusion follows from these fixtures.
-
-For any future executable release, record exact tested source and same-commit
-CI, fresh download/startup, platform/runtime scope, hashes and live links. A
-source commit, a local package or the repository's existence is not that gate.
+CI remains forbidden, including indirect push/PR/merge/tag/release triggers.
+Same-commit hosted CI is not required under the newer instruction; local
+validation is never called CI. Publication must inspect effective triggers and
+preserve existing history. The earlier no-CI policy edits were retained before
+this final update. Existing evidence is historical, not overwritten as new runs.

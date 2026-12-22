@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 """Exercise the actual published CLI, including refusal and output consistency."""
 import hashlib
 import json

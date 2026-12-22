@@ -2,4 +2,5 @@
 **/obj/
 .local/
 artifacts/
+evaluation/frozen/
 *.user

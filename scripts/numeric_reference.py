@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 """Generate reference amounts using Python Decimal, never the C# parser."""
 import json
 import random

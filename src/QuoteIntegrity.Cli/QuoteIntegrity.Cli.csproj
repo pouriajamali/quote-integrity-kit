@@ -2,11 +2,17 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <AssemblyName>quote-integrity</AssemblyName>
-    <Version>0.2.0</Version>
+    <Version>1.1.0</Version>
+    <RuntimeFrameworkVersion>10.0.11</RuntimeFrameworkVersion>
+    <RollForward>LatestPatch</RollForward>
+    <Authors>Pouria Jamali</Authors>
+    <Copyright>Copyright (c) 2026 Pouria Jamali</Copyright>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../QuoteIntegrity/QuoteIntegrity.csproj" />
     <EmbeddedResource Include="../../fixtures/demo.json" LogicalName="demo.json" />
     <EmbeddedResource Include="../../profiles/synthetic-european-call-v1.json" LogicalName="profile.json" />
+    <Content Include="../../profiles/synthetic-european-call-v1.json" Link="profiles/synthetic-european-call-v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../integration/quote_evidence.py" Link="integration/quote_evidence.py" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

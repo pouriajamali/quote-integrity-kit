@@ -14,15 +14,17 @@ vendored. New exact decimal parsing belongs to the new quote contract and is
 tested independently. Extract a shared package only after two real consumers
 need the same semantics.
 
-CMP-04 (evaluation provenance) and CMP-05 (dataset admission) belong to the
-Point-in-Time Reference Lab owner. Initially consume versioned manifests and
-fixtures offline. Do not invent an implemented G1 schema or require a running
-service. Until the owner publishes an actual version/digest contract, consumer
-integration is pending; this repository's local report is not CMP certification.
+CMP-04 and CMP-05 remain G1-owned. The pinned TimeLeak1.1.0 producer archive
+and its fixture bytes are now consumed by the real validate-gated route.
+It verifies/reproduces the closed recipe and recomputes dataset admission before
+native option validation. No producer source/contract was modified; no live G1
+service or quote-to-chain/OHLC mapping is introduced. See CMP-CONSUMER.md.
 
 Local toolchain: installed .NET SDK10.0.303, Python3.13.1, Windows; no SDK install
 or paid service. Baseline net11 binaries are not executed with this SDK. The
 independent application targets net10.0 with no external application packages.
-No GitHub Actions are launched in this initial path; baseline no-Actions/quota
-instructions are preserved for baseline work. Local checks must not be labelled
-hosted CI or a released download.
+Current owner instruction forbids all new CI/GitHub Actions execution, including
+indirect push/PR/merge/schedule/release triggers. Local checks remain allowed
+and must not be labelled hosted CI or a released download. Before publication,
+verify trigger prevention; keep work local if it cannot be assured. Baseline
+and frozen pipeline ownership boundaries remain unchanged.

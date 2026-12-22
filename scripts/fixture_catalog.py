@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 """Curate original synthetic inputs with literal contract-derived expectations.
 
 This module does not import or run the product. Running it writes the public

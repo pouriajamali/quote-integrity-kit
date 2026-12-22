@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 using System.Text;
 using System.Text.Json;
 using System.Globalization;

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Pouria Jamali. SPDX-License-Identifier: MIT
 # Dot-source from the repository root. Keep controlled caches/output on D:.
 $env:DOTNET_CLI_HOME=Join-Path $PSScriptRoot '..\.local\dotnet'
 $env:NUGET_PACKAGES=Join-Path $PSScriptRoot '..\.local\packages'
