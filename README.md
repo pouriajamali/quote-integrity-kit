@@ -1,5 +1,7 @@
 # Quote Integrity Kit 1.1.0
 
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 Author/Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)** · MIT · C# / .NET 10
 
 **Two option quotes are both 30 seconds old. Should both pass?** In the example below, one strike has a 29-second freshness limit. The other uses the 30-second default. The kit checks each bid and ask against the declared snapshot and records the row decisions in JSON and HTML.
@@ -77,12 +79,7 @@ vendor datasets and secrets out of issues, pull requests and attachments.
 
 ### Security reporting and maintenance scope
 
-As checked on 2026-12-10, this repository has **no verified private security
-reporting channel**: GitHub private vulnerability reporting is disabled and no
-alternative private contact is documented. Do not post vulnerability details or
-secrets in public issues. A private destination needs to be established by the
-maintainer before confidential reports can be accepted; no private endpoint or
-response time is promised here.
+Use the [private reporting instructions](SECURITY.md) for security issues.
 
 
 [Previous release and downloads](https://github.com/pouriajamali/quote-integrity-kit/tree/main/releases/v1.0.0) · [License](LICENSE)
