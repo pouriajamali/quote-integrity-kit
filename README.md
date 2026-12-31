@@ -1,12 +1,34 @@
-# Quote Integrity Kit 1.1.0
+# Quote Integrity Kit 1.2.0
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Author/Maintainer: **[Pouria Jamali](https://github.com/pouriajamali)** · MIT · C# / .NET 10
 
-**Two option quotes are both 30 seconds old. Should both pass?** In the example below, one strike has a 29-second freshness limit. The other uses the 30-second default. The kit checks each bid and ask against the declared snapshot and records the row decisions in JSON and HTML.
+A quiet trade bar can accompany a fresh bid and ask. An active bar can accompany a stale quote. Inspect both clocks and their declared provenance before computing a midpoint.
 
-[Download 1.1.0 and signed checksums](https://github.com/pouriajamali/quote-integrity-kit/releases/tag/v1.1.0) · [Example input](fixtures/instrument-freshness.json) · [Profile](docs/PROFILE.md)
+[Download 1.2.0](https://github.com/pouriajamali/quote-integrity-kit/releases/tag/v1.2.0) · [Input contract and upgrade guide](docs/OBSERVATIONS.md)
+
+```mermaid
+flowchart LR
+  Q[Bid/ask snapshot and quote clock] --> V[Quote validation]
+  B[Trade bar and independent clock] --> T[Bar validation]
+  V --> R[JSON and HTML with separate observations]
+  T --> R
+  M[Missing quote] --> H[HOLD and UNKNOWN freshness]
+```
+
+## Run the independent observations example
+
+Extract the Windows x64 package with .NET 10.0.11 or a later 10.0 patch installed.
+
+```powershell
+./app/quote-integrity.exe validate-observations fixtures/observations.json "observation run"
+```
+
+Expect exit 0 and quote freshness PASS while trade volume is zero.
+Open `observation run/report.html` to inspect both sets of times and provenance.
+The [upgrade guide](docs/OBSERVATIONS.md) provides stale-quote and missing-quote
+controls, schema details, bounds and expected exit codes.
 
 ## Try the two-strike example
 
@@ -36,17 +58,17 @@ Change 29 to 30 in the fixture and run again with a different output path. Both 
 
 Keep the required `maxAgeSeconds` default. Omit the optional map for the original single-instrument behavior. Supply the map to enable the two supported fictional strikes and show each effective limit. Unlisted supported instruments use the default. Unknown keys fail validation. Older clients should keep using the original input shape.
 
-Age is measured from `eventTime` to `asOf`. A minute of zero trade volume cannot establish when a bid or ask last changed. The kit accepts quotes for the synthetic profile only. It has no trade-bar or volume input.
+Age is measured from `eventTime` to `asOf`. A minute of zero trade volume cannot establish when a bid or ask last changed. The kit accepts quotes for the synthetic profile only. The independent observation envelope is documented in [the 1.2.0 guide](docs/OBSERVATIONS.md).
 
 ## Build and verify
 
 Use the source ZIP or this checkout, .NET SDK 10.0.303 with the 10.0.11 reference and host packs, CPython 3.13 and PowerShell 7 on Windows x64. From the repository root run the following with a fresh work directory.
 
 ```powershell
-./scripts/verify.ps1 -Work ./artifacts/check-110
+./scripts/verify.ps1 -Work ./artifacts/check-120
 ```
 
-The suite covers literal and numeric cases, CLI results, adapters, properties and the [offline evidence checks](docs/CMP-CONSUMER.md). The release also provides `PouriaJamali.QuoteIntegrity.1.1.0.nupkg` for use as a local package source with the [consumer example](examples/consumer). All tests use synthetic inputs.
+The suite covers literal and numeric cases, CLI results, adapters, properties and the [offline evidence checks](docs/CMP-CONSUMER.md). The release also provides `PouriaJamali.QuoteIntegrity.1.2.0.nupkg` for use as a local package source with the [consumer example](examples/consumer). All tests use synthetic inputs.
 
 ## Crossed and stale quotes
 

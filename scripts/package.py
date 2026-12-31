@@ -22,9 +22,9 @@ if __name__ == "__main__":
     git=lambda *args:subprocess.check_output(["git",*args],cwd=root,text=True).strip()
     commit=git("rev-parse","HEAD"); tree=git("rev-parse","HEAD^{tree}")
     assert not git("status","--porcelain"), "Commit project work before packaging"
-    source=out/"quote-integrity-1.1.0-source.zip"
+    source=out/"quote-integrity-1.2.0-source.zip"
     subprocess.run(["git","archive","--format=zip","--output",str(source),"HEAD"],cwd=root,check=True)
-    runtime=out/"quote-integrity-1.1.0-win-x64.zip"
+    runtime=out/"quote-integrity-1.2.0-win-x64.zip"
     app=a.validation.resolve()/"app"
     environment=json.loads(subprocess.check_output([str(app/"quote-integrity.exe"),"--environment"],text=True))
     payload={}
@@ -35,14 +35,16 @@ if __name__ == "__main__":
             if path.is_file(): add(path,"app/"+path.relative_to(app).as_posix())
         for path in (root/"vendor/timeleak").rglob("*"):
             if path.is_file(): add(path,"producer-inputs/"+path.relative_to(root/"vendor/timeleak").as_posix())
-        for name in ["fixtures/instrument-freshness.json","fixtures/clean.json","fixtures/demo.json","tests/check_cmp_acceptance.py",
+        for name in ["fixtures/observations.json","fixtures/instrument-freshness.json","fixtures/clean.json","fixtures/demo.json","tests/check_cmp_acceptance.py",
                      "integration/quote_evidence.py","LICENSE","NOTICE.md","docs/CMP-CONSUMER.md"]:
             add(root/name,name)
         dotnet=Path(shutil.which("dotnet")).parent
         for name in ["LICENSE.txt","ThirdPartyNotices.txt"]:
             add(dotnet/name,"notices/dotnet-"+name)
-        quick='''Quote Integrity Kit 1.1.0 — Author/Maintainer: Pouria Jamali https://github.com/pouriajamali
+        quick='''Quote Integrity Kit 1.2.0 — Author/Maintainer: Pouria Jamali https://github.com/pouriajamali
 Framework-dependent Windows x64. Install-compatible .NET10.0.11+10.0 patch required, tested with 10.0.16.
+Run app/quote-integrity.exe validate-observations fixtures/observations.json "observation run"
+Expect exit 0, quote freshness PASS and trade volume zero.
 Run app/quote-integrity.exe --environment
 Run app/quote-integrity.exe validate fixtures/instrument-freshness.json "freshness run"
 Expect exit 2 with one stale and one accepted quote.
@@ -56,12 +58,12 @@ No source/rights authentication, market execution or option-pricing model claim.
 MIT project; producer MIT/CC0 notices preserved. See the release page for signed checksums.
 '''
         z.writestr("QUICKSTART.txt",quick)
-        z.writestr("BUILD-MANIFEST.json",json.dumps(dict(version="1.1.0",author="Pouria Jamali",sourceCommit=commit,
+        z.writestr("BUILD-MANIFEST.json",json.dumps(dict(version="1.2.0",author="Pouria Jamali",sourceCommit=commit,
             sourceTree=tree,SDK="10.0.303",hostPack="10.0.11",environment=environment,payloadSha256=payload),indent=2)+"\n")
-    package=a.validation.resolve()/"packages/PouriaJamali.QuoteIntegrity.1.1.0.nupkg"
+    package=a.validation.resolve()/"packages/PouriaJamali.QuoteIntegrity.1.2.0.nupkg"
     shutil.copyfile(package,out/package.name)
     artifacts=[source,runtime,out/package.name]
-    manifest=dict(version="1.1.0",author="Pouria Jamali",maintainer="https://github.com/pouriajamali",sourceCommit=commit,
+    manifest=dict(version="1.2.0",author="Pouria Jamali",maintainer="https://github.com/pouriajamali",sourceCommit=commit,
         sourceTree=tree,SDK="10.0.303",hostPack="10.0.11",environment=environment,ci="NOT_RUN_FORBIDDEN",
         artifacts=[dict(file=f.name,bytes=f.stat().st_size,sha256=sha(f)) for f in artifacts])
     m=out/"BUILD-MANIFEST.json"; m.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8",newline="\n")

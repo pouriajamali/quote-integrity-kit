@@ -7,5 +7,5 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
-  <ItemGroup><PackageReference Include="PouriaJamali.QuoteIntegrity" Version="1.1.0" /></ItemGroup>
+  <ItemGroup><PackageReference Include="PouriaJamali.QuoteIntegrity" Version="1.2.0" /></ItemGroup>
 </Project>

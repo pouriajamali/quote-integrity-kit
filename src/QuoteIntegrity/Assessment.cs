@@ -181,7 +181,7 @@ public static class Evaluator
 
     private static bool IsTemporalReason(string reason) => reason is "TIMESTAMP_INVALID" or "EXPIRED" or "EVENT_AFTER_OBSERVATION" or "NOT_OBSERVED_AT_CUTOFF" or "FUTURE_EVENT" or "STALE";
 
-    private static bool Time(string? text, out DateTimeOffset value)
+    internal static bool Time(string? text, out DateTimeOffset value)
     {
         value = default;
         return text is { Length: 20 } && Regex.IsMatch(text, "\\A[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\\z") &&
@@ -225,7 +225,7 @@ public static class Evaluator
         return overrides;
     }
 
-    private static void CheckDuplicateProperties(JsonElement element)
+    internal static void CheckDuplicateProperties(JsonElement element)
     {
         if (element.ValueKind == JsonValueKind.Object)
         {

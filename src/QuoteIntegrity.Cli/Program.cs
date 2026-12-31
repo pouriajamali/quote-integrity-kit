@@ -7,10 +7,13 @@ using System.Text;
 using System.Text.Json;
 using QuoteIntegrity;
 
-if (args is ["--version"]) { Console.WriteLine("Quote Integrity Kit 1.1.0; profile synthetic-european-call-v1; report-v2"); return 0; }
+if (args is ["validate-observations", var observationInput, var observationOutput])
+    return ObservationCommand.Run(observationInput, observationOutput);
+
+if (args is ["--version"]) { Console.WriteLine("Quote Integrity Kit 1.2.0; profile synthetic-european-call-v1; report-v2"); return 0; }
 if (args is ["--environment"])
 {
-    Console.WriteLine(JsonSerializer.Serialize(new { version = "1.1.0", framework = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
+    Console.WriteLine(JsonSerializer.Serialize(new { version = "1.2.0", framework = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
         architecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(),
         os = System.Runtime.InteropServices.RuntimeInformation.OSDescription }));
     return 0;
@@ -84,7 +87,7 @@ try
     using var profileStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("profile.json")!;
     var snapshot = new
     {
-        schema = "quote-integrity-local-snapshot-v1", runnerVersion = "1.1.0", report.SourceSchema,
+        schema = "quote-integrity-local-snapshot-v1", runnerVersion = "1.2.0", report.SourceSchema,
         report.Profile, report.AsOf, report.InputSha256, report.UseDeclaration,
         reportSha256 = Hash(Encoding.UTF8.GetBytes(json)),
         profileSha256 = Convert.ToHexStringLower(SHA256.HashData(profileStream)),

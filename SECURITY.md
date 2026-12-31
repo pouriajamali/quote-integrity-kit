@@ -1,4 +1,4 @@
-# Reporting a security issue in Quote Integrity Kit 1.1.0
+# Reporting a security issue in Quote Integrity Kit 1.2.0
 
 [Send a private report on GitHub](https://github.com/pouriajamali/quote-integrity-kit/security/advisories/new). Keep sensitive details out of public issues, discussions and pull requests.
 

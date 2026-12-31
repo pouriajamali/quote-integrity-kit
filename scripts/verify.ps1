@@ -17,6 +17,7 @@ try {
   dotnet publish src/QuoteIntegrity.Cli -c Release --no-restore --no-self-contained -o (Join-Path $dest 'app')
   $app=Join-Path $dest 'app/quote-integrity.exe'
   python -B scripts/check_cli.py $app (Join-Path $dest 'cli')
+  python -B scripts/check_observations.py $app (Join-Path $dest 'observations')
   python -B scripts/check_adapters.py $app (Join-Path $dest 'adapters')
   python -B scripts/check_properties.py $app (Join-Path $dest 'properties')
   python -B tests/check_cmp_acceptance.py --cli $app --portable-inputs vendor/timeleak --work (Join-Path $dest 'cmp')
